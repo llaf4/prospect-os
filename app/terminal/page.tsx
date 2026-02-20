@@ -6,7 +6,9 @@ import { sampleLeads } from '@/data/sampleLeads';
 
 export default function Terminal() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [shortlistOpen, setShortlistOpen] = useState(true);
   const [selectedLead, setSelectedLead] = useState(sampleLeads[0]);
+  const [shortlist, setShortlist] = useState<number[]>([]);
 
   const marketData = {
     medianPrice: 485000,
@@ -20,9 +22,19 @@ export default function Terminal() {
     weeklyTrend: [420, 435, 448, 462, 475, 485]
   };
 
+  const toggleShortlist = (leadId: number) => {
+    if (shortlist.includes(leadId)) {
+      setShortlist(shortlist.filter(id => id !== leadId));
+    } else {
+      setShortlist([...shortlist, leadId]);
+    }
+  };
+
+  const shortlistedLeads = sampleLeads.filter(lead => shortlist.includes(lead.id));
+
   return (
     <div className="min-h-screen bg-[#0a0a0f] flex">
-      {/* Sidebar */}
+      {/* Left Sidebar - Market Analytics */}
       {sidebarOpen && (
         <div className="w-80 bg-[#1a1a2e] border-r border-emerald-500/20 p-6 overflow-y-auto">
           <div className="mb-6">
@@ -142,15 +154,30 @@ export default function Terminal() {
                       {lead.city}, FL {lead.zip}
                     </div>
                   </div>
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs font-bold ${
-                      lead.status === 'HOT'
-                        ? 'bg-emerald-500/20 text-emerald-500 border border-emerald-500'
-                        : 'bg-yellow-500/20 text-yellow-500 border border-yellow-500'
-                    }`}
-                  >
-                    {lead.status}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleShortlist(lead.id);
+                      }}
+                      className={`px-2 py-1 rounded text-xs font-bold transition-all ${
+                        shortlist.includes(lead.id)
+                          ? 'bg-emerald-500 text-white'
+                          : 'bg-emerald-500/20 text-emerald-500 hover:bg-emerald-500/30'
+                      }`}
+                    >
+                      {shortlist.includes(lead.id) ? '★' : '☆'}
+                    </button>
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs font-bold ${
+                        lead.status === 'HOT'
+                          ? 'bg-emerald-500/20 text-emerald-500 border border-emerald-500'
+                          : 'bg-yellow-500/20 text-yellow-500 border border-yellow-500'
+                      }`}
+                    >
+                      {lead.status}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 text-sm">
@@ -189,6 +216,109 @@ export default function Terminal() {
           </div>
         </div>
       </div>
+
+      {/* Right Sidebar - Shortlist */}
+      {shortlistOpen && (
+        <div className="w-80 bg-[#1a1a2e] border-l border-emerald-500/20 p-6 overflow-y-auto">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-emerald-500 font-bold text-lg">My Shortlist</h2>
+            <button
+              onClick={() => setShortlistOpen(false)}
+              className="text-gray-500 hover:text-emerald-500 transition-colors"
+            >
+              ✕
+            </button>
+          </div>
+
+          {shortlistedLeads.length === 0 ? (
+            <div className="text-center py-12">
+              <div className="text-6xl mb-4">☆</div>
+              <p className="text-gray-400 text-sm">
+                Click the star on any lead to add it to your shortlist
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {shortlistedLeads.map((lead) => (
+                <div
+                  key={lead.id}
+                  className="p-4 bg-[#0a0a0f]/50 rounded-lg border border-emerald-500/20 hover:border-emerald-500/40 transition-all cursor-pointer"
+                  onClick={() => setSelectedLead(lead)}
+                >
+                  <div className="flex items-start justify-between mb-2">
+                    <div className="text-white font-semibold text-sm">
+                      {lead.address}
+                    </div>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleShortlist(lead.id);
+                      }}
+                      className="text-emerald-500 hover:text-emerald-400 transition-colors"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  
+                  <div className="text-gray-400 text-xs mb-3">
+                    {lead.city}, FL {lead.zip}
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-gray-500">Equity:</span>
+                    <span className="text-emerald-500 font-bold">
+                      ${(lead.equity / 1000).toFixed(0)}K
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs mt-1">
+                    <span className="text-gray-500">Type:</span>
+                    <span className="text-gray-300">{lead.type}</span>
+                  </div>
+
+                  <div className="mt-3">
+                    <span
+                      className={`inline-block px-2 py-1 rounded-full text-xs font-bold ${
+                        lead.status === 'HOT'
+                          ? 'bg-emerald-500/20 text-emerald-500'
+                          : 'bg-yellow-500/20 text-yellow-500'
+                      }`}
+                    >
+                      {lead.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
+
+              {/* Shortlist Actions */}
+              <div className="pt-4 border-t border-emerald-500/20">
+                <div className="text-gray-400 text-sm mb-3">
+                  {shortlistedLeads.length} lead{shortlistedLeads.length !== 1 ? 's' : ''} shortlisted
+                </div>
+                <button className="w-full py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-lg text-sm transition-colors">
+                  Export Shortlist
+                </button>
+                <button
+                  onClick={() => setShortlist([])}
+                  className="w-full mt-2 py-2 border border-emerald-500/30 text-emerald-500 hover:bg-emerald-500/10 font-semibold rounded-lg text-sm transition-colors"
+                >
+                  Clear All
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Toggle Shortlist Button (when closed) */}
+      {!shortlistOpen && (
+        <button
+          onClick={() => setShortlistOpen(true)}
+          className="fixed right-6 top-24 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg font-semibold text-sm transition-colors shadow-lg"
+        >
+          Shortlist ({shortlist.length})
+        </button>
+      )}
     </div>
   );
 }
