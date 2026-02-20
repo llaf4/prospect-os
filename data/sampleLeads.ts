@@ -1,0 +1,122 @@
+export const sampleLeads = [
+  {
+    id: 1,
+    address: "2847 SW 22nd St",
+    city: "Miami",
+    zip: "33135",
+    owner: "Carlos Martinez",
+    equity: 342000,
+    type: "Tax Delinquent",
+    arv: 485000,
+    lastSale: "2009",
+    status: "HOT"
+  },
+  {
+    id: 2,
+    address: "1523 NW 54th Ave",
+    city: "Miami",
+    zip: "33142",
+    owner: "Patricia Johnson",
+    equity: 267000,
+    type: "Probate",
+    arv: 412000,
+    lastSale: "2011",
+    status: "HOT"
+  },
+  {
+    id: 3,
+    address: "4712 SW 8th St",
+    city: "Miami",
+    zip: "33134",
+    owner: "Robert Chen",
+    equity: 189000,
+    type: "Pre-Foreclosure",
+    arv: 398000,
+    lastSale: "2015",
+    status: "WARM"
+  },
+  {
+    id: 4,
+    address: "8934 NE 2nd Ave",
+    city: "Miami",
+    zip: "33138",
+    owner: "Maria Rodriguez",
+    equity: 412000,
+    type: "Tax Delinquent",
+    arv: 625000,
+    lastSale: "2008",
+    status: "HOT"
+  },
+  {
+    id: 5,
+    address: "3421 SW 27th Ter",
+    city: "Miami",
+    zip: "33133",
+    owner: "David Thompson",
+    equity: 298000,
+    type: "Probate",
+    arv: 475000,
+    lastSale: "2012",
+    status: "WARM"
+  },
+  {
+    id: 6,
+    address: "6789 NW 12th St",
+    city: "Miami",
+    zip: "33126",
+    owner: "Jennifer Lee",
+    equity: 156000,
+    type: "Pre-Foreclosure",
+    arv: 365000,
+    lastSale: "2016",
+    status: "WARM"
+  },
+  {
+    id: 7,
+    address: "2156 SW 17th Ave",
+    city: "Miami",
+    zip: "33145",
+    owner: "Michael Brown",
+    equity: 387000,
+    type: "Tax Delinquent",
+    arv: 542000,
+    lastSale: "2010",
+    status: "HOT"
+  },
+  {
+    id: 8,
+    address: "5643 NE 5th Ct",
+    city: "Miami",
+    zip: "33137",
+    owner: "Lisa Anderson",
+    equity: 223000,
+    type: "Probate",
+    arv: 428000,
+    lastSale: "2013",
+    status: "WARM"
+  },
+  {
+    id: 9,
+    address: "9821 SW 40th St",
+    city: "Miami",
+    zip: "33165",
+    owner: "James Wilson",
+    equity: 198000,
+    type: "Pre-Foreclosure",
+    arv: 389000,
+    lastSale: "2014",
+    status: "WARM"
+  },
+  {
+    id: 10,
+    address: "1234 NW 79th St",
+    city: "Miami",
+    zip: "33150",
+    owner: "Sandra Martinez",
+    equity: 445000,
+    type: "Tax Delinquent",
+    arv: 678000,
+    lastSale: "2007",
+    status: "HOT"
+  }
+];
